@@ -33,6 +33,9 @@ export function parseMassFundPerformance(
 }
 
 function massReportDataAsOf(text: string): string {
+  // The adjacent price heading can occupy the rest of the date label's line.
+  const below = text.match(/Fund Data as at[ \t]+Fund Price \(HKD\)[a-z]?[ \t]*\r?\n[ \t]*([A-Za-z]+ \d{1,2}, \d{4})\b/i);
+  if (below) return parseMassDate(below[1]!);
   const match = text.match(
     /Fund Data as at\s+([A-Za-z]+)[^\r\n]*(?:\r?\n[^\r\n]*){0,2}?\b(\d{1,2}),\s*(\d{4})/i,
   );
