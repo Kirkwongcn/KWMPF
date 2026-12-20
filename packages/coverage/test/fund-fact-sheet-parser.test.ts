@@ -283,6 +283,12 @@ describe("official fund fact sheet parser", () => {
       expect.objectContaining({ constituentFundName: "My Choice Growth Fund", dataAsOf: "2025-09-30", annualizedReturn3Year: 5.2 }),
     ]);
   });
+  it("reads the MASS date below the price heading without using publication month", () => {
+    const wrapped = massFixture.replace("December 31, 2025", "Fund Price (HKD)a\r\nSeptember 30, 2026");
+    expect(parseMassFundPerformance(wrapped, "x")[0]?.dataAsOf).toBe("2026-09-30");
+    expect(() => parseMassFundPerformance(wrapped.replace("September 30", "September 31"), "x")).toThrow();
+  });
+
   it("reads the MASS trustee date when the year wraps under the narrow left column", () => {
     const wrapped = massFixture.replace(
       "Fund Data as at                      December 31, 2025",
