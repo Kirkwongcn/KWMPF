@@ -1,0 +1,54 @@
+{
+  "generatedAt": "2026-12-20T02:01:42.959Z",
+  "decision": {
+    "previousDataAsOf": "2026-10-31",
+    "candidateDataAsOf": "2026-11-30",
+    "outcome": "ready",
+    "publishable": true,
+    "reasons": ["候選批次通過發布前檢查及異常核對，453 個基金類別可發布。"]
+  },
+  "readiness": {
+    "ready": true,
+    "inputRecords": 453,
+    "acceptedRecords": 453,
+    "blockedRecords": 0,
+    "missingByField": {},
+    "unavailableByField": {
+      "annualizedReturn10y": 95,
+      "annualizedReturn1y": 6,
+      "annualizedReturn5y": 22,
+      "calendarYearReturn2021": 48,
+      "calendarYearReturn2022": 20,
+      "calendarYearReturn2023": 18,
+      "calendarYearReturn2024": 7,
+      "calendarYearReturn2025": 7,
+      "fundRiskIndicator": 14,
+      "latestFer": 7,
+      "oci1yHkd": 34,
+      "oci3yHkd": 34,
+      "oci5yHkd": 34,
+      "riskClass": 14,
+      "sinceLaunchReturn": 6
+    },
+    "blockedDetails": [],
+    "issues": []
+  },
+  "audit": {
+    "batchId": "candidate-50567703229",
+    "policyVersion": "2026-09-10.v5",
+    "requiresReview": false,
+    "inputRecords": 453,
+    "previousRecords": 451,
+    "generatedAt": "2026-12-20T02:01:42.951Z",
+    "anomalies": [],
+    "affectedFundClassIds": [],
+    "sourceFailures": [],
+    "sources": [
+      {
+        "url": "https://mfp.mpfa.org.hk/eng/mpp_list.jsp",
+        "dataAsOf": "2026-11-30",
+        "retrievedAt": "2026-12-20T02:01:39.795Z"
+      }
+    ]
+  }
+}
